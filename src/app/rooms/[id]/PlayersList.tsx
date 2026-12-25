@@ -4,7 +4,7 @@ const PlayersList = ({ room, playerId }: { room: RoomState; playerId: string | n
 	const freeSlots = Array.from({ length: room.maxPlayers - room.players.length }, (_, index) => `vaga-${index}`);
 
 	return (
-		<ul className="grid gap-4">
+		<ul className="grid gap-4 text-left">
 			{room.players.map((player) => (
 				<li key={player.id} className="flex justify-between items-center gap-4 min-h-24 px-5 text-4xl border-[5px] border-black rounded-xl">
 					<span className="min-w-0 break-words">

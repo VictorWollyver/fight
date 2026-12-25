@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import React, { startTransition, useActionState, useState } from "react";
 
 import Button from "@/components/Button";
+import PasswordInput from "@/components/PasswordInput";
 import Input from "./Input";
 
 import { postRoom } from "@/app/actions/rooms";
@@ -54,7 +55,11 @@ const Form = () => {
 			<Input onChange={(e) => changeValue("nome", e.target.value)} type="text" placeholder="Nome..." name="name" />
 			<Input setMatchType={setMatchType} matchType={matchType} />
 
-			{matchType === "PRIVATE" && <Input onChange={(e) => changeValue("senha", e.target.value)} type="text" placeholder="Senha..." name="password" />}
+			{matchType === "PRIVATE" && (
+				<div className="w-72">
+					<PasswordInput onChange={(e) => changeValue("senha", e.target.value)} placeholder="Senha..." aria-label="Senha da sala" name="password" />
+				</div>
+			)}
 
 			<ErrorMessage errorMessage={state.errorMessage} />
 			<SuccessMessage successMessage={state.successMessage} />

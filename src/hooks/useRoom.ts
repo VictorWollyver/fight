@@ -1,12 +1,17 @@
 "use client";
 import type { ErrorCode, JoinResponse, RoomState } from "@/lib/events";
-import { getHostToken, getNickname } from "@/lib/player-storage";
+import { getHostToken } from "@/lib/player-storage";
 import { getSocket } from "@/lib/socket";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 export interface RoomError {
-	code: ErrorCode | "NO_NICKNAME" | "CONNECTION_FAILED";
+	code: ErrorCode | "CONNECTION_FAILED";
 	message: string;
+}
+
+export interface RoomAccess {
+	nickname: string;
+	password?: string;
 }
 
 interface RoomConnection {
@@ -17,18 +22,17 @@ interface RoomConnection {
 
 const CONNECTING: RoomConnection = { room: null, playerId: null, error: null };
 
-export function useRoom(roomId: string) {
+export function useRoom(roomId: string, access: RoomAccess | null) {
 	const [connection, setConnection] = useState(CONNECTING);
 	const stopRef = useRef(() => {});
 
 	useEffect(() => {
-		const nickname = getNickname();
-
-		if (!nickname) {
-			setConnection({ ...CONNECTING, error: { code: "NO_NICKNAME", message: "Escolha um nickname na página inicial antes de entrar." } });
+		if (!access) {
+			setConnection(CONNECTING);
 			return;
 		}
 
+		const { nickname, password } = access;
 		const socket = getSocket();
 		let active = true;
 
@@ -45,7 +49,7 @@ export function useRoom(roomId: string) {
 		}
 
 		function handleConnect() {
-			socket.emit("room:join", { roomId, nickname, hostToken: getHostToken(roomId) }, handleJoinResponse);
+			socket.emit("room:join", { roomId, nickname, password, hostToken: getHostToken(roomId) }, handleJoinResponse);
 		}
 
 		function handleConnectError() {
@@ -78,7 +82,7 @@ export function useRoom(roomId: string) {
 		stopRef.current = stop;
 
 		return stop;
-	}, [roomId]);
+	}, [roomId, access]);
 
 	const leave = useCallback(() => stopRef.current(), []);
 
