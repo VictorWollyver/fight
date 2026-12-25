@@ -30,11 +30,12 @@ O plano está em [`docs/MILESTONES.md`](docs/MILESTONES.md): 51 milestones peque
 npm ci
 npm run dev           # http://localhost:3000, com a API em :3001
 npm run build
-npx tsc --noEmit
-npx biome check src   # tem erros antigos até a M06; não acrescente novos
+npm run typecheck
+npm run lint          # só confere
+npm run format        # corrige formato e o que o Biome souber corrigir
 ```
 
-`lint:check` e `lint:format` **alteram arquivos** (usam `--write`). O build baixa a fonte do Google e precisa de internet.
+O CI roda lint, typecheck e build em todo PR para `main`. O build baixa a fonte do Google e precisa de internet.
 
 ## Organização
 

@@ -77,7 +77,7 @@ Depende de: M03 · **P**
 
 **Pronto quando:** um PR com erro de tipo fica vermelho.
 
-### ⬜ M06 · WEB · Limpeza, lint e CI
+### ✅ M06 · WEB · Limpeza, lint e CI
 Depende de: nada · **P**
 - Remover o que não é usado: `JoinButton`, `lib/socket.ts`, `actions/cookies.ts`, `@types/node-cron`, `console.log`, imports mortos.
 - Converter `apiError.js` para TypeScript; zerar o Biome (hoje 12 erros). Manter `ClickEffect`, que entra na M40.
