@@ -1,6 +1,7 @@
 "use server";
 import { z } from "zod";
 import apiError from "@/functions/apiError";
+import { getApiUrl } from "@/lib/env";
 import { permanentRedirect } from "next/navigation";
 
 import { cookies } from "next/headers";
@@ -19,7 +20,7 @@ export type Room = z.infer<typeof RoomScheme>;
 
 export async function getRooms() {
 	try {
-		const response = await fetch("http://localhost:3001/rooms", {
+		const response = await fetch(`${getApiUrl()}/rooms`, {
 			cache: "no-store",
 			next: {
 				tags: ["rooms"],
@@ -57,7 +58,7 @@ export async function postRoom(state: {}, formData: FormData) {
 	try {
 		PostRoomScheme.parse(room);
 
-		const response = await fetch("http://localhost:3001/rooms/create", {
+		const response = await fetch(`${getApiUrl()}/rooms/create`, {
 			method: "POST",
 			headers: {
 				"Content-Type": "application/json",
@@ -79,7 +80,7 @@ export async function postRoom(state: {}, formData: FormData) {
 
 export async function getRoomById(id: string) {
 	try {
-		const response = await fetch(`http://localhost:3001/rooms/getRoomById/${id}`, {
+		const response = await fetch(`${getApiUrl()}/rooms/getRoomById/${id}`, {
 			method: "GET",
 		});
 
@@ -97,7 +98,7 @@ export async function getRoomById(id: string) {
 
 export async function joinRoomById(id: string) {
 	try {
-		const response = await fetch(`http://localhost:3001/rooms/joinRoomById/${id}`, {
+		const response = await fetch(`${getApiUrl()}/rooms/joinRoomById/${id}`, {
 			cache: "no-store",
 			method: "POST",
 		});
@@ -117,7 +118,7 @@ export async function joinRoomById(id: string) {
 
 export async function leaveRoomById(id: string) {
 	try {
-		const response = await fetch(`http://localhost:3001/rooms/leaveRoomById/${id}`, {
+		const response = await fetch(`${getApiUrl()}/rooms/leaveRoomById/${id}`, {
 			cache: "no-store",
 			method: "POST",
 		});

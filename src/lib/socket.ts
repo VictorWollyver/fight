@@ -1,5 +1,6 @@
 import { io } from "socket.io-client";
+import { getSocketUrl } from "./env";
 
-const socket = io("http://localhost:3001");
+const socket = io(getSocketUrl());
 
 export default socket;
