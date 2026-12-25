@@ -1,13 +1,10 @@
 "use client";
-import { leaveRoomById } from "@/app/actions/rooms";
 import Button from "@/components/Button";
 import { useRouter } from "next/navigation";
 
-const LeaveButton = ({ roomId }: { roomId: string }) => {
+const LeaveButton = () => {
 	const router = useRouter();
-	async function handleClickLeave() {
-		await leaveRoomById(roomId);
-
+	function handleClickLeave() {
 		router.replace("/rooms");
 	}
 	return (

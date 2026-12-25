@@ -110,9 +110,10 @@ Depende de: M03 · **P**
 
 **Pronto quando:** testes cobrem body ausente, nome vazio, nome longo e sala inexistente.
 
-### ⬜ M10 · API · Rotas REST limpas
+### ✅ M10 · API · Rotas REST limpas
 Depende de: M09 · **P**
-- `GET /rooms`, `POST /rooms`, `GET /rooms/:id`. Manter as antigas funcionando até a M18.
+- `GET /rooms`, `POST /rooms`, `GET /rooms/:id`, no lugar das antigas, que saem de vez: não há nada em produção.
+- Adaptar o front às rotas novas, em um PR próprio.
 
 **Pronto quando:** as três têm teste e o front atual segue funcionando.
 
@@ -163,16 +164,16 @@ Depende de: M04, M13 · **M**
 
 ### ⬜ M17 · WEB · Página da sala com jogadores ao vivo
 Depende de: M10, M14, M16 · **M**
-- Trocar as chamadas HTTP pelas rotas da M10. Entrar pelo socket. Abrir a página não pode mais chamar `joinRoomById` nem alterar dados.
-- Mostrar os jogadores, quem é o dono e a vaga livre. Remover o `permanentRedirect`, que o navegador pode guardar em cache.
+- Entrar pelo socket. Abrir a página não altera dados.
+- Mostrar os jogadores, quem é o dono e a vaga livre.
 
 **Pronto quando:** dois navegadores se veem na sala; atualizar a página 5 vezes não muda a contagem.
 
 ### ⬜ M18 · API · Remover rotas antigas
 Depende de: M17 · **P**
-- Apagar `create`, `getRoomById`, `joinRoomById`, `leaveRoomById` e o campo `currentPlayersCount`.
+- As rotas saíram na M10. Falta apagar o campo `currentPlayersCount`, trocando-o pela contagem em memória.
 
-**Pronto quando:** nenhum dos dois repositórios cita essas rotas.
+**Pronto quando:** nenhum dos dois repositórios cita esse campo.
 
 ### ⬜ M19 · WEB · Entrar em sala privada
 Depende de: M17 · **P**

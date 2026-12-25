@@ -17,7 +17,7 @@ const RoomItem = ({ room }: IRoomItemProps) => {
 			<div>
 				<h2 className="text-4xl">{room.name}</h2>
 				<p className="text-4xl title">
-					{room.currentPlayersCount}/{room.maxPlayersCount}
+					{room.playersCount}/{room.maxPlayers}
 				</p>
 			</div>
 			<button onClick={handleClickJoin} type="button" className="border-[3px] px-3 border-black border-solid text-4xl rounded-xl">
