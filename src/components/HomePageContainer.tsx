@@ -1,38 +1,36 @@
 "use client";
+import TextInput from "@/components/TextInput";
+import ErrorMessage from "@/functions/ErrorMessage";
+import { getNicknameError } from "@/lib/nickname";
+import { getNickname, saveNickname } from "@/lib/player-storage";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 
 const HomePageContainer = () => {
+	const router = useRouter();
 	const [nickname, setNickname] = useState("");
+	const [errorMessage, setErrorMessage] = useState<string | null>(null);
+
 	useEffect(() => {
-		const nickname = localStorage.getItem("nickname");
-		if (nickname) {
-			setNickname(nickname);
-		}
+		setNickname(getNickname());
 	}, []);
 
-	const router = useRouter();
 	function navigate(path: string) {
-		if (window) {
-			const nickname = localStorage.getItem("nickname");
-			if (!nickname) {
-				alert("Nickname é obrigatório!");
-				return;
-			}
-		}
-		router.push(path);
-	}
+		const nicknameError = getNicknameError(nickname);
+		setErrorMessage(nicknameError);
 
-	function handleSetLocalstorage(event: React.ChangeEvent<HTMLInputElement>) {
-		setNickname(event.target.value);
-		if (window) {
-			localStorage.setItem("nickname", event.target.value);
+		if (!nicknameError) {
+			saveNickname(nickname);
+			router.push(path);
 		}
 	}
 
 	return (
 		<section className="mt-4">
-			<input onChange={handleSetLocalstorage} value={nickname} type="text" className="w-full p-5 text-2xl outline-none bg-transparent border-[5px] rounded-xl border-black" placeholder="Nickname..." />
+			<TextInput onChange={(event) => setNickname(event.target.value)} value={nickname} type="text" placeholder="Nickname..." aria-label="Nickname" aria-invalid={Boolean(errorMessage)} />
+			<div className="text-2xl text-center" aria-live="polite">
+				<ErrorMessage errorMessage={errorMessage} />
+			</div>
 
 			<button onClick={() => navigate("/create")} type="button" className="text-6xl mt-6 w-full border-[5px] h-24 rounded-xl border-black border-solid">
 				CRIAR

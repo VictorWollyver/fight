@@ -188,7 +188,7 @@ Depende de: nada · **P**
 
 **Pronto quando:** o link colado abre a sala; se o navegador negar a cópia, o texto fica selecionado.
 
-### ⬜ M21 · WEB · Nickname para quem chega por link
+### ✅ M21 · WEB · Nickname para quem chega por link
 Depende de: M17 · **P**
 - Quem abre o link sem nickname informa o nome na própria página e segue para a sala.
 - Limite de 1 a 16 caracteres, sem espaços nas pontas; trocar o `alert()` por erro no campo.

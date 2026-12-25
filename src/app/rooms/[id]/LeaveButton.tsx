@@ -2,12 +2,12 @@
 import Button from "@/components/Button";
 import { useRouter } from "next/navigation";
 
-const LeaveButton = ({ href, onLeave }: { href: string; onLeave: () => void }) => {
+const LeaveButton = ({ onLeave }: { onLeave: () => void }) => {
 	const router = useRouter();
 
 	function handleClickLeave() {
 		onLeave();
-		router.replace(href);
+		router.replace("/rooms");
 	}
 
 	return (
