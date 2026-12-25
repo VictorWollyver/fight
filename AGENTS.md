@@ -16,8 +16,8 @@ São dois repositórios:
 O plano está em [`docs/MILESTONES.md`](docs/MILESTONES.md): 51 milestones pequenas, mais ideias futuras. **Leia a milestone inteira antes de codar.**
 
 - Uma milestone = um PR = um repositório. Se precisar mexer nos dois, são duas milestones.
-- Branch `mXX-resumo` a partir de `develop`; PR para `develop` com título `[MXX] ...`. O `main` só recebe versões prontas para publicar.
-- Confira se as dependências já estão em `develop`. Se não estiverem, pare e avise.
+- Branch `mXX-resumo` a partir de `main`; PR para `main` com título `[MXX] ...`. A branch `develop` é antiga e não é mais usada.
+- Confira se as dependências já estão em `main`. Se não estiverem, pare e avise.
 - Não aproveite o PR para refatorar o que a milestone não cita. Registre como milestone nova.
 - O PR diz o que mudou, como testar e o que ficou de fora; com mudança de tela, traz prints em desktop e em 390 px.
 - Só está pronto quando o "Pronto quando" foi de fato verificado. Se não deu para verificar, diga.

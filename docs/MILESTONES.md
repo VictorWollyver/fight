@@ -4,17 +4,17 @@ Plano de entregas dos dois repositórios: [`fight`](https://github.com/VictorWol
 
 ## Como pegar uma milestone
 
-1. Escolha uma cujas dependências já estejam em `develop` e avise o outro.
-2. Crie a branch `m12-senha-com-hash` a partir de `develop`.
+1. Escolha uma cujas dependências já estejam em `main` e avise o outro.
+2. Crie a branch `m11-senha-com-hash` a partir de `main`.
 3. Faça só o que a milestone pede. Achou outra coisa? Anote como milestone nova.
-4. Abra o PR para `develop` com o título `[M12] Senha com hash`, dizendo como testar. Se mudou tela, inclua print em desktop e em 390 px.
+4. Abra o PR para `main` com o título `[M11] Senha com hash`, dizendo como testar. Se mudou tela, inclua print em desktop e em 390 px.
 5. O outro revisa. Mergeado = entregue. Para ver o que já saiu, busque por `[M` nos PRs dos dois repositórios.
 
 Cada milestone é **1 PR em 1 repositório**. Tamanho: **P** = poucos arquivos; **M** = uma funcionalidade inteira, ainda revisável de uma vez.
 
 ## Onde o projeto está hoje
 
-Analisado em 25/12/2026 na branch `develop` (o `main` está bem atrás, só com o esqueleto). "Testado" = reproduzido com API, Mongo e navegador; "código" = visto na leitura.
+Analisado em 25/12/2026. O código que estava em `develop` foi levado para `main`, que passa a ser a base de tudo. "Testado" = reproduzido com API, Mongo e navegador; "código" = visto na leitura.
 
 **Já existe:** home com nickname, criar sala, listar salas, página da sala, conexão Socket.IO e uma identidade visual própria.
 
@@ -97,7 +97,7 @@ Depende de: nada · **P**
 ### M05 · API · Lint e CI
 Depende de: M03 · **P**
 - Zerar o `biome check src` (hoje 6 erros). Scripts `lint` e `format`.
-- GitHub Actions em PR para `develop`: lint, typecheck, testes, build.
+- GitHub Actions em PR para `main`: lint, typecheck, testes, build.
 
 **Pronto quando:** um PR com erro de tipo fica vermelho.
 
@@ -105,7 +105,7 @@ Depende de: M03 · **P**
 Depende de: nada · **P**
 - Remover o que não é usado: `JoinButton`, `lib/socket.ts`, `actions/cookies.ts`, `@types/node-cron`, `console.log`, imports mortos.
 - Converter `apiError.js` para TypeScript; zerar o Biome (hoje 12 erros). Manter `ClickEffect`, que entra na M40.
-- GitHub Actions em PR para `develop`: lint, typecheck, build.
+- GitHub Actions em PR para `main`: lint, typecheck, build.
 
 **Pronto quando:** CI verde e nenhuma mudança visível.
 
@@ -151,6 +151,7 @@ Depende de: M09 · **P**
 Depende de: M03 · **M**
 - Classes `Room` e `RoomManager`, sem Fastify nem Socket.IO: entrar, sair, sala cheia, dono, nickname repetido.
 - Se o dono sai, o jogador mais antigo vira dono.
+- O acesso às salas passa por uma interface assíncrona (`RoomStore`), com a versão em memória. É o que permite trocar por Redis na M57 sem mexer nas regras.
 
 **Pronto quando:** todas as regras têm teste unitário.
 
@@ -447,6 +448,7 @@ Ideias já em ordem. Detalhar só quando a fase 5 estiver perto do fim.
 - **M54 · AMBOS** · Partida rápida: entrar na primeira sala pública livre ou criar uma. Dividir em dois PRs.
 - **M55 · AMBOS** · Espectadores e reações rápidas na sala. Dividir em dois PRs.
 - **M56 · AMBOS** · Ranking global. Só vale a pena com contas de usuário e proteção mais forte contra autoclick. Dividir em vários PRs.
+- **M57 · API** · Redis (depende de M27 e M32). Implementar `RoomStore` em Redis, com expiração automática de salas vazias, e o adaptador Redis do Socket.IO. Fazer quando acontecer um destes: reiniciar a API derrubar partidas virar incômodo real, ou uma instância não bastar. Pode ser antecipada se a dupla decidir. Cuidado: o relógio de cada partida precisa de uma única instância responsável por ele.
 
 **Outros modos possíveis:** morte súbita (o mais lento sai a cada round), cabo de guerra (barra que pende para quem clica mais), reflexo (só conta depois do sinal; antes, perde ponto) e resistência (manter um CPS mínimo pelo maior tempo).
 
