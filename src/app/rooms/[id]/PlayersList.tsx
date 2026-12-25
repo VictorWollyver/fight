@@ -11,7 +11,10 @@ const PlayersList = ({ room, playerId }: { room: RoomState; playerId: string | n
 						{player.nickname}
 						{player.id === playerId && " (você)"}
 					</span>
-					{player.id === room.hostId && <span className="text-yellow">DONO</span>}
+					<span className="flex gap-4 shrink-0">
+						{player.id === room.hostId && <span className="text-yellow">DONO</span>}
+						{player.ready && <span className="text-green">PRONTO</span>}
+					</span>
 				</li>
 			))}
 			{freeSlots.map((slot) => (

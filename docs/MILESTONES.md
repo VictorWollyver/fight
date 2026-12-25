@@ -2,7 +2,7 @@
 
 Plano do [`fight`](https://github.com/VictorWollyver/fight) (**WEB**) e do [`fight-api`](https://github.com/VictorWollyver/fight-api) (**API**). Regras de trabalho e decisões técnicas: `AGENTS.md` de cada repositório.
 
-**Hoje ainda não dá para jogar:** o amigo não consegue entrar na sala, os cliques não contam e a sala privada recusa todo mundo. O MVP fica pronto na M33.
+**Hoje já dá para jogar** uma partida inteira na mesma máquina, com revanche. Faltam o limite de autoclique, a reconexão e a publicação. O MVP fica pronto na M33.
 
 ## Como pegar uma
 
@@ -205,20 +205,20 @@ Depende de: M17 · **P**
 
 ## Fase 2. Partida (MVP)
 
-### ⬜ M23 · API · Pronto e início
+### ✅ M23 · API · Pronto e início
 Depende de: M14 · **P**
 - `player:ready`. Com 2 ou mais jogadores e todos prontos, a partida começa. Sair cancela o "pronto".
 
 **Pronto quando:** não começa com um jogador só.
 
-### ⬜ M24 · API · Ciclo da partida
+### ✅ M24 · API · Ciclo da partida
 Depende de: M23 · **M**
 - Fases `LOBBY → COUNTDOWN → PLAYING → FINISHED → LOBBY`, com relógio **do servidor**. Padrão: 3 s de contagem e 10 s de partida.
 - Voltar ao lobby zera os "prontos": é isso que faz a revanche.
 
 **Pronto quando:** testes com relógio simulado cobrem o ciclo e a saída de um jogador em cada fase.
 
-### ⬜ M25 · API · Contagem de cliques
+### ✅ M25 · API · Contagem de cliques
 Depende de: M24 · **M**
 - Contar só em `PLAYING`, só de quem está na sala. Placar enviado no máximo 10 vezes por segundo.
 - Resultado com cliques, CPS, vencedor ou empate.
@@ -238,20 +238,20 @@ Depende de: M24 · **M**
 
 **Pronto quando:** testes cobrem voltar a tempo e não voltar.
 
-### ⬜ M28 · WEB · Pronto e contagem regressiva
+### ✅ M28 · WEB · Pronto e contagem regressiva
 Depende de: M17, M23, M24 · **P**
 - Botão PRONTO, estado de cada jogador e 3, 2, 1, FIGHT! em tamanho grande.
 
 **Pronto quando:** os dois navegadores mostram a contagem juntos.
 
-### ⬜ M29 · WEB · Arena
+### ✅ M29 · WEB · Arena
 Depende de: M25, M28 · **M**
 - Criar a arena (o `ClickBox` antigo saiu na M17): área de clique, tempo restante, meu placar e o do adversário.
 - Responder ao clique na hora e corrigir pelo placar do servidor. Usar `pointerdown`; segurar tecla não conta.
 
 **Pronto quando:** o número final é igual nos dois navegadores.
 
-### ⬜ M30 · WEB · Resultado e revanche
+### ✅ M30 · WEB · Resultado e revanche
 Depende de: M29 · **P**
 - Vencedor, cliques e CPS de cada um, empate, botões REVANCHE e SAIR.
 - Ignorar cliques por 1 s, para ninguém acertar REVANCHE sem querer.
