@@ -41,15 +41,15 @@ Tamanho: **P** = poucos arquivos; **M** = uma funcionalidade inteira.
 ### M01 · API · A API sobe em qualquer sistema
 Depende de: nada · **P**
 - Corrigir o import para `./class/Player`; ouvir em `0.0.0.0`.
-- `.env.example` com valores que funcionam (`PORT=3001` e URL do Mongo local).
+- `.env.example` com valores que funcionam (`PORT=3001` e um exemplo de URL do Mongo, sem senha real).
 - Scripts `build`, `start` e `typecheck`; `.nvmrc` com versão fixa.
 
 **Pronto quando:** `npm ci && npm run typecheck && npm run build && npm start` funciona em Linux.
 
-### M02 · API · Ambiente local em um comando
+### M02 · API · Guia para rodar localmente
 Depende de: M01 · **P**
-- `docker-compose.yml` com MongoDB em replica set (o Prisma exige isso para várias escritas).
-- README com o passo a passo do zero até a API respondendo.
+- README com o passo a passo do zero até a API respondendo, **sem Docker**.
+- Banco: MongoDB Atlas gratuito, um por pessoa, que já vem com o replica set que o Prisma pede. A URL fica só no `.env`, nunca no Git.
 
 **Pronto quando:** quem nunca rodou o projeto consegue seguindo só o README.
 
