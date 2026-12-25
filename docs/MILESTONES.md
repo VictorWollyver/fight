@@ -448,7 +448,7 @@ Ideias já em ordem. Detalhar só quando a fase 5 estiver perto do fim.
 - **M54 · AMBOS** · Partida rápida: entrar na primeira sala pública livre ou criar uma. Dividir em dois PRs.
 - **M55 · AMBOS** · Espectadores e reações rápidas na sala. Dividir em dois PRs.
 - **M56 · AMBOS** · Ranking global. Só vale a pena com contas de usuário e proteção mais forte contra autoclick. Dividir em vários PRs.
-- **M57 · API** · Redis (depende de M27 e M32). Implementar `RoomStore` em Redis, com expiração automática de salas vazias, e o adaptador Redis do Socket.IO. Fazer quando acontecer um destes: reiniciar a API derrubar partidas virar incômodo real, ou uma instância não bastar. Pode ser antecipada se a dupla decidir. Cuidado: o relógio de cada partida precisa de uma única instância responsável por ele.
+- **M57 · API** · Redis (depende de M27 e M32). Implementar `RoomStore` em Redis, com expiração automática de salas vazias, e o adaptador Redis do Socket.IO. **Decidido: fica por último**, depois de todas as outras. Cuidado: o relógio de cada partida precisa de uma única instância responsável por ele.
 
 **Outros modos possíveis:** morte súbita (o mais lento sai a cada round), cabo de guerra (barra que pende para quem clica mais), reflexo (só conta depois do sinal; antes, perde ponto) e resistência (manter um CPS mínimo pelo maior tempo).
 
