@@ -21,6 +21,7 @@ O plano está em [`docs/MILESTONES.md`](docs/MILESTONES.md): 51 milestones peque
 - Não aproveite o PR para refatorar o que a milestone não cita. Registre como milestone nova.
 - O PR diz o que mudou, como testar e o que ficou de fora; com mudança de tela, traz prints em desktop e em 390 px.
 - Só está pronto quando o "Pronto quando" foi de fato verificado. Se não deu para verificar, diga.
+- No mesmo PR, troque ⬜ por ✅ no título da milestone em `docs/MILESTONES.md`.
 - Quem abre o PR não aprova o próprio PR: o outro da dupla revisa.
 
 ## Comandos
