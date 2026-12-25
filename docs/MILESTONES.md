@@ -162,7 +162,7 @@ Depende de: M04, M13 · **M**
 
 **Pronto quando:** montar e desmontar a tela não deixa conexões abertas (testar com StrictMode).
 
-### ⬜ M17 · WEB · Página da sala com jogadores ao vivo
+### ✅ M17 · WEB · Página da sala com jogadores ao vivo
 Depende de: M10, M14, M16 · **M**
 - Entrar pelo socket. Abrir a página não altera dados.
 - Mostrar os jogadores, quem é o dono e a vaga livre.
@@ -246,7 +246,7 @@ Depende de: M17, M23, M24 · **P**
 
 ### ⬜ M29 · WEB · Arena
 Depende de: M25, M28 · **M**
-- Reescrever `ClickBox`: área de clique, tempo restante, meu placar e o do adversário.
+- Criar a arena (o `ClickBox` antigo saiu na M17): área de clique, tempo restante, meu placar e o do adversário.
 - Responder ao clique na hora e corrigir pelo placar do servidor. Usar `pointerdown`; segurar tecla não conta.
 
 **Pronto quando:** o número final é igual nos dois navegadores.
