@@ -1,14 +1,25 @@
 import { getRoomById } from "@/app/actions/rooms";
-import { redirect } from "next/navigation";
+import LinkButton from "@/components/LinkButton";
+import RetryButton from "@/components/RetryButton";
+import StatusMessage from "@/components/StatusMessage";
 import InviteLink from "./InviteLink";
 import RoomLobby from "./RoomLobby";
 
 const LobbyPage = async ({ params }: { params: Promise<{ id: string }> }) => {
 	const id = (await params).id;
-	const { data } = await getRoomById(id);
+	const { data, errorCode, errorMessage } = await getRoomById(id);
 
 	if (!data) {
-		redirect("/rooms");
+		return (
+			<main>
+				<StatusMessage message={errorCode === "ROOM_NOT_FOUND" ? "Esta sala não existe mais." : errorMessage}>
+					{errorCode !== "ROOM_NOT_FOUND" && <RetryButton />}
+					<LinkButton href="/rooms" theme="yellow">
+						Ver salas
+					</LinkButton>
+				</StatusMessage>
+			</main>
+		);
 	}
 
 	return (

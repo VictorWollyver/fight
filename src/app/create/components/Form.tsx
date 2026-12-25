@@ -23,7 +23,7 @@ const SubmitButton = ({ pending }: { pending: boolean }) => {
 
 const Form = () => {
 	const router = useRouter();
-	const [state, action, pending] = useActionState(postRoom, { data: null, ok: false, errorMessage: "", successMessage: "", alreadyFetched: false });
+	const [state, action, pending] = useActionState(postRoom, { data: null, errorCode: null, ok: false, errorMessage: "", successMessage: "", alreadyFetched: false });
 	const [matchType, setMatchType] = useState("");
 
 	const [formData, setFormData] = useState({

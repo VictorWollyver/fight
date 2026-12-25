@@ -1,4 +1,7 @@
 import Button from "@/components/Button";
+import LinkButton from "@/components/LinkButton";
+import RetryButton from "@/components/RetryButton";
+import StatusMessage from "@/components/StatusMessage";
 import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import type { Metadata } from "next/types";
@@ -16,12 +19,24 @@ export const metadata: Metadata = {
 };
 
 const Rooms = async () => {
-	const { data } = await getRooms();
+	const { data, errorMessage } = await getRooms();
 
 	return (
 		<main>
 			<h1 className="title text-9xl text-center">SALAS</h1>
-			{data && <RoomsList rooms={data} />}
+			{!data && (
+				<StatusMessage message={errorMessage}>
+					<RetryButton />
+				</StatusMessage>
+			)}
+			{data?.length === 0 && (
+				<StatusMessage message="Nenhuma sala aberta. Que tal criar a primeira?">
+					<LinkButton href="/create" theme="blue">
+						Criar sala
+					</LinkButton>
+				</StatusMessage>
+			)}
+			{data && data.length > 0 && <RoomsList rooms={data} />}
 			<div className="grid justify-between items-center mt-5" style={{ gridTemplateColumns: "auto auto" }}>
 				<Link href="/">
 					<Button theme="yellow">

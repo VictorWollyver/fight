@@ -1,5 +1,6 @@
 "use client";
-import ErrorMessage from "@/functions/ErrorMessage";
+import Button from "@/components/Button";
+import StatusMessage from "@/components/StatusMessage";
 import { type RoomAccess, useRoom } from "@/hooks/useRoom";
 import { getHostToken, getNickname, saveNickname } from "@/lib/player-storage";
 import { useEffect, useState } from "react";
@@ -44,11 +45,19 @@ const RoomLobby = ({ roomId, hasPassword }: { roomId: string; hasPassword: boole
 		}
 
 		if (error) {
-			return <ErrorMessage errorMessage={error.message} />;
+			return (
+				<StatusMessage message={error.message}>
+					{access && error.code !== "ROOM_NOT_FOUND" && (
+						<Button theme="green" onClick={() => setAccess({ ...access })}>
+							Tentar de novo
+						</Button>
+					)}
+				</StatusMessage>
+			);
 		}
 
 		if (!room) {
-			return <p className="text-3xl text-center">Entrando na sala...</p>;
+			return <StatusMessage message="Entrando na sala..." />;
 		}
 
 		return <PlayersList room={room} playerId={playerId} />;
