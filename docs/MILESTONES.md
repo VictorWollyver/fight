@@ -102,7 +102,7 @@ Depende de: M04, M06 · **M**
 
 ## Fase 1. Salas
 
-### ⬜ M09 · API · Erros e validação padronizados
+### ✅ M09 · API · Erros e validação padronizados
 Depende de: M03 · **P**
 - Um único tratador de erros com resposta `{ code, message }`, e status corretos: 400, 401, 404, 409.
 - Validar **antes** de usar o body (hoje `/create` sem body dá 500) e nunca responder duas vezes (hoje faltam `return` no `catch`).
