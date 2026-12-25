@@ -141,7 +141,7 @@ Depende de: M07, M11, M12 · **M**
 
 **Pronto quando:** teste com dois clientes reais cobre entrada, senha errada e sala cheia, e um terceiro cliente fora da sala não recebe nada.
 
-### ⬜ M14 · API · Saída e desconexão
+### ✅ M14 · API · Saída e desconexão
 Depende de: M13 · **P**
 - `room:leave` e `disconnect` liberam a vaga uma única vez.
 - A quantidade de jogadores na listagem vem da memória, não de contador no banco.
@@ -169,9 +169,9 @@ Depende de: M10, M14, M16 · **M**
 
 **Pronto quando:** dois navegadores se veem na sala; atualizar a página 5 vezes não muda a contagem.
 
-### ⬜ M18 · API · Remover rotas antigas
+### ✅ M18 · API · Remover rotas antigas
 Depende de: M17 · **P**
-- As rotas saíram na M10. Falta apagar o campo `currentPlayersCount`, trocando-o pela contagem em memória.
+- Feita em partes: as rotas saíram na M10, e o campo `currentPlayersCount`, na M14.
 
 **Pronto quando:** nenhum dos dois repositórios cita esse campo.
 
