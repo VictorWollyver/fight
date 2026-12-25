@@ -92,7 +92,7 @@ Depende de: M03, M05 · **M**
 
 **Pronto quando:** `npm audit` sem falha alta ou crítica, ou com a exceção justificada no PR.
 
-### ⬜ M08 · WEB · Atualizar Next e React
+### ✅ M08 · WEB · Atualizar Next e React
 Depende de: M04, M06 · **M**
 - Seguir o guia oficial de migração. Pontos já conhecidos: `useFormState` vira `useActionState`; `cookies()` e `params` são assíncronos.
 
