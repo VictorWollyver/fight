@@ -117,7 +117,7 @@ Depende de: M09 · **P**
 
 **Pronto quando:** as três têm teste e o front atual segue funcionando.
 
-### ⬜ M11 · API · Senha protegida
+### ✅ M11 · API · Senha protegida
 Depende de: M09 · **P**
 - Guardar hash com salt (`scrypt`, nativo do Node).
 - Nenhuma resposta contém senha nem hash: a sala sai com `hasPassword: boolean`.
