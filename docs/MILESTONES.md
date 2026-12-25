@@ -41,7 +41,7 @@ Tamanho: **P** = poucos arquivos; **M** = uma funcionalidade inteira.
 
 ## Fase 0. Base
 
-### ⬜ M01 · API · A API sobe em qualquer sistema
+### ✅ M01 · API · A API sobe em qualquer sistema
 Depende de: nada · **P**
 - Corrigir o import para `./class/Player`; ouvir em `0.0.0.0`.
 - `.env.example` com valores que funcionam (`PORT=3001` e um exemplo de URL do Mongo, sem senha real).
@@ -49,14 +49,14 @@ Depende de: nada · **P**
 
 **Pronto quando:** `npm ci && npm run typecheck && npm run build && npm start` funciona em Linux.
 
-### ⬜ M02 · API · Guia para rodar localmente
+### ✅ M02 · API · Guia para rodar localmente
 Depende de: M01 · **P**
 - README com o passo a passo do zero até a API respondendo, **sem Docker**.
 - Banco: MongoDB Atlas gratuito, um por pessoa, que já vem com o replica set que o Prisma pede. A URL fica só no `.env`, nunca no Git.
 
 **Pronto quando:** quem nunca rodou o projeto consegue seguindo só o README.
 
-### ⬜ M03 · API · Base de testes
+### ✅ M03 · API · Base de testes
 Depende de: M01 · **P**
 - Separar `buildApp()` (monta) de `server.ts` (escuta a porta).
 - Vitest, com um teste de `GET /health` via `app.inject`.
@@ -70,7 +70,7 @@ Depende de: nada · **P**
 
 **Pronto quando:** a busca por `localhost` em `src/` não encontra nada.
 
-### ⬜ M05 · API · Lint e CI
+### ✅ M05 · API · Lint e CI
 Depende de: M03 · **P**
 - Zerar o `biome check src` (hoje 6 erros). Scripts `lint` e `format`.
 - GitHub Actions em PR para `main`: lint, typecheck, testes, build.
@@ -85,7 +85,7 @@ Depende de: nada · **P**
 
 **Pronto quando:** CI verde e nenhuma mudança visível.
 
-### ⬜ M07 · API · Atualizar dependências
+### ✅ M07 · API · Atualizar dependências
 Depende de: M03, M05 · **M**
 - Remover `fastify-socket.io` (só aceita Fastify 4) e ligar o `socket.io` direto em `app.server`.
 - Fastify 5 e plugins compatíveis.
