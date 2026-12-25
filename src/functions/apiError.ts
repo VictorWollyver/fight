@@ -5,7 +5,7 @@ export default function apiError(error: unknown) {
 		return {
 			data: null,
 			ok: false,
-			errorMessage: error.errors[0].message,
+			errorMessage: error.issues[0].message,
 			successMessage: "",
 			alreadyFetched: true,
 		};

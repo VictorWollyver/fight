@@ -1,8 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import React, { useState } from "react";
-import { useFormState, useFormStatus } from "react-dom";
+import React, { startTransition, useActionState, useState } from "react";
 
 import Button from "@/components/Button";
 import Input from "./Input";
@@ -12,19 +11,17 @@ import ErrorMessage from "@/functions/ErrorMessage";
 import SuccessMessage from "@/functions/SuccessMessage";
 import { ArrowLeft } from "lucide-react";
 
-const SubmitButton = () => {
-	const status = useFormStatus();
-
+const SubmitButton = ({ pending }: { pending: boolean }) => {
 	return (
-		<Button type="submit" theme="blue" disabled={status.pending}>
-			{status.pending ? "Carregando..." : "Criar"}
+		<Button type="submit" theme="blue" disabled={pending}>
+			{pending ? "Carregando..." : "Criar"}
 		</Button>
 	);
 };
 
 const Form = () => {
 	const router = useRouter();
-	const [state, action] = useFormState(postRoom, { data: null, ok: false, errorMessage: "", successMessage: "", alreadyFetched: false });
+	const [state, action, pending] = useActionState(postRoom, { data: null, ok: false, errorMessage: "", successMessage: "", alreadyFetched: false });
 	const [matchType, setMatchType] = useState("");
 
 	const [formData, setFormData] = useState({
@@ -37,6 +34,13 @@ const Form = () => {
 		setFormData({ ...formData, [key]: value });
 	};
 
+	// O React 19 limpa o formulário depois de um `action`. Enviando pelo onSubmit, o que foi digitado continua na tela se der erro.
+	function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+		event.preventDefault();
+		const data = new FormData(event.currentTarget);
+		startTransition(() => action(data));
+	}
+
 	// biome-ignore lint/correctness/useExhaustiveDependencies: <explanation>
 	React.useEffect(() => {
 		if (state.ok) {
@@ -45,7 +49,7 @@ const Form = () => {
 	}, [state.ok]);
 
 	return (
-		<form action={action} className="flex flex-col items-center gap-5">
+		<form onSubmit={handleSubmit} className="flex flex-col items-center gap-5">
 			<Input onChange={(e) => changeValue("nome", e.target.value)} type="text" placeholder="Nome..." name="name" />
 			<Input setMatchType={setMatchType} matchType={matchType} />
 
@@ -57,7 +61,7 @@ const Form = () => {
 				<Button type="button" theme="yellow" onClick={() => router.back()}>
 					<ArrowLeft />
 				</Button>
-				<SubmitButton />
+				<SubmitButton pending={pending} />
 			</div>
 		</form>
 	);
