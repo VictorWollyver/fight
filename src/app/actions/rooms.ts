@@ -12,20 +12,20 @@ export interface Room {
 	maxPlayers: number;
 }
 
-async function readData<T>(response: Response) {
-	const body = (await response.json()) as { data: T; message?: string };
+async function readBody<T>(response: Response) {
+	const body = (await response.json()) as T & { message?: string };
 
 	if (!response.ok) {
 		throw new Error(body.message);
 	}
 
-	return body.data;
+	return body;
 }
 
 export async function getRooms() {
 	try {
 		const response = await fetch(`${getApiUrl()}/rooms`, { cache: "no-store" });
-		const data = await readData<Room[]>(response);
+		const { data } = await readBody<{ data: Room[] }>(response);
 
 		return { data, ok: true, errorMessage: "", successMessage: "", alreadyFetched: true };
 	} catch (error) {
@@ -59,9 +59,9 @@ export async function postRoom(state: {}, formData: FormData) {
 			body: JSON.stringify(room),
 		});
 
-		const data = await readData<Room>(response);
+		const { data, hostToken } = await readBody<{ data: Room; hostToken: string }>(response);
 
-		return { data, ok: true, errorMessage: "", successMessage: "Sala criada com sucesso!", alreadyFetched: true };
+		return { data: { ...data, hostToken }, ok: true, errorMessage: "", successMessage: "Sala criada com sucesso!", alreadyFetched: true };
 	} catch (error) {
 		return apiError(error);
 	}
@@ -70,7 +70,7 @@ export async function postRoom(state: {}, formData: FormData) {
 export async function getRoomById(id: string) {
 	try {
 		const response = await fetch(`${getApiUrl()}/rooms/${encodeURIComponent(id)}`, { cache: "no-store" });
-		const data = await readData<Room>(response);
+		const { data } = await readBody<{ data: Room }>(response);
 
 		return { data, ok: true, errorMessage: "", successMessage: "", alreadyFetched: true };
 	} catch (error) {

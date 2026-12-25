@@ -9,6 +9,7 @@ import Input from "./Input";
 import { postRoom } from "@/app/actions/rooms";
 import ErrorMessage from "@/functions/ErrorMessage";
 import SuccessMessage from "@/functions/SuccessMessage";
+import { saveHostToken } from "@/lib/player-storage";
 import { ArrowLeft } from "lucide-react";
 
 const SubmitButton = ({ pending }: { pending: boolean }) => {
@@ -34,7 +35,6 @@ const Form = () => {
 		setFormData({ ...formData, [key]: value });
 	};
 
-	// O React 19 limpa o formulário depois de um `action`. Enviando pelo onSubmit, o que foi digitado continua na tela se der erro.
 	function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
 		event.preventDefault();
 		const data = new FormData(event.currentTarget);
@@ -43,8 +43,9 @@ const Form = () => {
 
 	// biome-ignore lint/correctness/useExhaustiveDependencies: <explanation>
 	React.useEffect(() => {
-		if (state.ok) {
-			router.push(`/rooms/${state.data?.id}`);
+		if (state.ok && state.data) {
+			saveHostToken(state.data.id, state.data.hostToken);
+			router.push(`/rooms/${state.data.id}`);
 		}
 	}, [state.ok]);
 
