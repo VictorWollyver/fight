@@ -148,7 +148,7 @@ Depende de: M13 · **P**
 
 **Pronto quando:** fechar a aba libera a vaga e o número nunca fica negativo nem acima do limite.
 
-### ⬜ M15 · API · Limpar salas vazias
+### ✅ M15 · API · Limpar salas vazias
 Depende de: M14 · **P**
 - Remover sala vazia após 60 s, inclusive se ninguém chegou a entrar; ao iniciar, limpar as que sobraram no banco.
 - Substitui `triggers/delete-inactive-rooms.ts` (todo comentado) e dispensa o `node-cron`.
