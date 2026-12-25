@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export default function apiError(error) {
+export default function apiError(error: unknown) {
 	if (error instanceof z.ZodError) {
 		return {
 			data: null,

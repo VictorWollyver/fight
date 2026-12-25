@@ -1,7 +1,6 @@
 "use client";
-import { useState, useRef, useEffect } from "react";
-import { io, type Socket } from "socket.io-client";
-// import socket from "@/lib/socket";
+import { useEffect, useState } from "react";
+import { type Socket, io } from "socket.io-client";
 
 import type { Room } from "@/app/actions/rooms";
 import { getSocketUrl } from "@/lib/env";
@@ -20,20 +19,11 @@ const ClickBox = ({ room }: { room: Room | null }) => {
 		});
 		setSocket(socket);
 
-		socket.on("socketId", (socketId) => {
-			console.log(socketId);
-		});
-
-		socket.on("player", (player) => {
-			console.log(player);
-		});
-
 		socket.on("click", (count: number) => {
 			setCount(count);
 		});
 
 		return () => {
-			console.log("desconectado");
 			socket.disconnect();
 		};
 	}, []);

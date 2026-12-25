@@ -1,10 +1,8 @@
 "use server";
-import { z } from "zod";
 import apiError from "@/functions/apiError";
 import { getApiUrl } from "@/lib/env";
 import { permanentRedirect } from "next/navigation";
-
-import { cookies } from "next/headers";
+import { z } from "zod";
 
 const RoomScheme = z.object({
 	id: z.string(),

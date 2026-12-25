@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { Patrick_Hand_SC } from "next/font/google";
 import Header from "@/components/Header";
+import { Patrick_Hand_SC } from "next/font/google";
 
 export const metadata: Metadata = {
 	title: "Fight",

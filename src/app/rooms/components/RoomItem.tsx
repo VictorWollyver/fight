@@ -1,5 +1,4 @@
 "use client";
-import React from "react";
 import type { Room } from "@/app/actions/rooms";
 import { useRouter } from "next/navigation";
 

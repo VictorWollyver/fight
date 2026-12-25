@@ -33,6 +33,9 @@ Para usar outros endereços, ou para rodar `npm run build` e `npm start` na sua 
 | Comando | O que faz |
 |---|---|
 | `npm run dev` | Sobe o site e atualiza a cada alteração |
+| `npm run lint` | Confere o código, sem alterar nada |
+| `npm run format` | Corrige a formatação |
+| `npm run typecheck` | Confere os tipos |
 | `npm run build` | Gera a versão de produção (baixa a fonte do Google, precisa de internet) |
 | `npm start` | Sobe a versão de produção |
 

@@ -2,7 +2,6 @@
 import { leaveRoomById } from "@/app/actions/rooms";
 import Button from "@/components/Button";
 import { useRouter } from "next/navigation";
-import React from "react";
 
 const LeaveButton = ({ roomId }: { roomId: string }) => {
 	const router = useRouter();

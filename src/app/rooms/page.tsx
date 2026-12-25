@@ -1,11 +1,10 @@
-import type { Metadata } from "next/types";
-import { RefreshCcw, ArrowLeft } from "lucide-react";
-import React from "react";
-import RoomsList from "./components/RoomsList";
 import Button from "@/components/Button";
+import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
-import { getRooms, type Room } from "../actions/rooms";
+import type { Metadata } from "next/types";
+import { getRooms } from "../actions/rooms";
 import ButtonReload from "./components/ButtonReload";
+import RoomsList from "./components/RoomsList";
 
 export const metadata: Metadata = {
 	title: "Fight | Rooms",
