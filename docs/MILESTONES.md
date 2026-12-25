@@ -63,7 +63,7 @@ Depende de: M01 · **P**
 
 **Pronto quando:** `npm test` passa sem abrir porta e sem Mongo.
 
-### ⬜ M04 · WEB · Endereços por variável de ambiente
+### ✅ M04 · WEB · Endereços por variável de ambiente
 Depende de: nada · **P**
 - Trocar os `http://localhost:3001` de `actions/rooms.ts` e `ClickBox.tsx` por `API_URL` (servidor) e `NEXT_PUBLIC_SOCKET_URL` (navegador), lidas em um só arquivo.
 - `.env.example`; README real no lugar do padrão do Next.

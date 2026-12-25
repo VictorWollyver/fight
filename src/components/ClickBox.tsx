@@ -4,6 +4,7 @@ import { io, type Socket } from "socket.io-client";
 // import socket from "@/lib/socket";
 
 import type { Room } from "@/app/actions/rooms";
+import { getSocketUrl } from "@/lib/env";
 
 const ROUND_TIME = 30; // 30 Segundos de duração de um round
 
@@ -14,7 +15,7 @@ const ClickBox = ({ room }: { room: Room | null }) => {
 	const [count, setCount] = useState(0);
 
 	useEffect(() => {
-		const socket = io("http://localhost:3001", {
+		const socket = io(getSocketUrl(), {
 			reconnectionAttempts: 0,
 		});
 		setSocket(socket);

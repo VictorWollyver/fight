@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# FIGHT
 
-## Getting Started
+Disputa online de cliques: crie uma sala, mande o link para um amigo e vence quem clicar mais. Este repositório é o front, em Next.js. A API fica no [`fight-api`](https://github.com/VictorWollyver/fight-api).
 
-First, run the development server:
+## Rodar na sua máquina
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+1. Suba a API em `http://localhost:3001`, seguindo o [README dela](https://github.com/VictorWollyver/fight-api#readme).
+2. Baixe e inicie o front:
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+   ```bash
+   git clone https://github.com/VictorWollyver/fight.git
+   cd fight
+   npm ci
+   npm run dev
+   ```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. Abra <http://localhost:3000>.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+O `npm run dev` já usa os endereços locais de `.env.development`. Não é preciso criar nenhum arquivo.
 
-## Learn More
+## Variáveis de ambiente
 
-To learn more about Next.js, take a look at the following resources:
+| Variável | Quem usa | Para quê |
+|---|---|---|
+| `API_URL` | Servidor do Next | Endereço da API |
+| `NEXT_PUBLIC_SOCKET_URL` | Navegador | Endereço do socket. É pública e fica gravada no build |
+| `FRONT_URL` | Servidor do Next | Endereço deste site, no link de convite |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Para usar outros endereços, ou para rodar `npm run build` e `npm start` na sua máquina, copie `.env.example` para `.env.local` e ajuste. O `.env.local` não vai para o Git.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Comandos
 
-## Deploy on Vercel
+| Comando | O que faz |
+|---|---|
+| `npm run dev` | Sobe o site e atualiza a cada alteração |
+| `npm run build` | Gera a versão de produção (baixa a fonte do Google, precisa de internet) |
+| `npm start` | Sobe a versão de produção |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Regras de trabalho e design: [`AGENTS.md`](AGENTS.md). Plano: [`docs/MILESTONES.md`](docs/MILESTONES.md).
