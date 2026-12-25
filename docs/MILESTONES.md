@@ -195,7 +195,7 @@ Depende de: M17 · **P**
 
 **Pronto quando:** em janela anônima, o link leva à sala sem passar pela home.
 
-### ⬜ M22 · WEB · Estados da lista e da sala
+### ✅ M22 · WEB · Estados da lista e da sala
 Depende de: M17 · **P**
 - Telas de carregando, nenhuma sala, sala cheia, sala inexistente e API fora do ar.
 

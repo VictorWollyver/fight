@@ -1,6 +1,7 @@
 "use server";
-import apiError from "@/functions/apiError";
+import apiError, { ApiError } from "@/functions/apiError";
 import { getApiUrl } from "@/lib/env";
+import type { ErrorCode } from "@/lib/events";
 import { z } from "zod";
 
 export interface Room {
@@ -12,22 +13,29 @@ export interface Room {
 	maxPlayers: number;
 }
 
-async function readBody<T>(response: Response) {
-	const body = (await response.json()) as T & { message?: string };
+async function requestApi<T>(path: string, init?: RequestInit) {
+	const url = `${getApiUrl()}${path}`;
+	let response: Response;
 
-	if (!response.ok) {
-		throw new Error(body.message);
+	try {
+		response = await fetch(url, { cache: "no-store", ...init });
+	} catch {
+		throw new ApiError("API_OFFLINE", "Não foi possível falar com o servidor.");
 	}
 
-	return body;
+	if (!response.ok) {
+		const { code, message } = (await response.json()) as { code: ErrorCode; message: string };
+		throw new ApiError(code, message);
+	}
+
+	return (await response.json()) as T;
 }
 
 export async function getRooms() {
 	try {
-		const response = await fetch(`${getApiUrl()}/rooms`, { cache: "no-store" });
-		const { data } = await readBody<{ data: Room[] }>(response);
+		const { data } = await requestApi<{ data: Room[] }>("/rooms");
 
-		return { data, ok: true, errorMessage: "", successMessage: "", alreadyFetched: true };
+		return { data, errorCode: null, ok: true, errorMessage: "", successMessage: "", alreadyFetched: true };
 	} catch (error) {
 		return apiError(error);
 	}
@@ -51,7 +59,7 @@ export async function postRoom(state: {}, formData: FormData) {
 	try {
 		PostRoomScheme.parse(room);
 
-		const response = await fetch(`${getApiUrl()}/rooms`, {
+		const { data, hostToken } = await requestApi<{ data: Room; hostToken: string }>("/rooms", {
 			method: "POST",
 			headers: {
 				"Content-Type": "application/json",
@@ -59,9 +67,7 @@ export async function postRoom(state: {}, formData: FormData) {
 			body: JSON.stringify(room),
 		});
 
-		const { data, hostToken } = await readBody<{ data: Room; hostToken: string }>(response);
-
-		return { data: { ...data, hostToken }, ok: true, errorMessage: "", successMessage: "Sala criada com sucesso!", alreadyFetched: true };
+		return { data: { ...data, hostToken }, errorCode: null, ok: true, errorMessage: "", successMessage: "Sala criada com sucesso!", alreadyFetched: true };
 	} catch (error) {
 		return apiError(error);
 	}
@@ -69,10 +75,9 @@ export async function postRoom(state: {}, formData: FormData) {
 
 export async function getRoomById(id: string) {
 	try {
-		const response = await fetch(`${getApiUrl()}/rooms/${encodeURIComponent(id)}`, { cache: "no-store" });
-		const { data } = await readBody<{ data: Room }>(response);
+		const { data } = await requestApi<{ data: Room }>(`/rooms/${encodeURIComponent(id)}`);
 
-		return { data, ok: true, errorMessage: "", successMessage: "", alreadyFetched: true };
+		return { data, errorCode: null, ok: true, errorMessage: "", successMessage: "", alreadyFetched: true };
 	} catch (error) {
 		return apiError(error);
 	}
