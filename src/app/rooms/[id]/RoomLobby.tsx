@@ -1,9 +1,10 @@
 "use client";
 import ErrorMessage from "@/functions/ErrorMessage";
 import { type RoomAccess, useRoom } from "@/hooks/useRoom";
-import { getHostToken, getNickname } from "@/lib/player-storage";
+import { getHostToken, getNickname, saveNickname } from "@/lib/player-storage";
 import { useEffect, useState } from "react";
 import LeaveButton from "./LeaveButton";
+import NicknameForm from "./NicknameForm";
 import PasswordForm from "./PasswordForm";
 import PlayersList from "./PlayersList";
 
@@ -22,10 +23,20 @@ const RoomLobby = ({ roomId, hasPassword }: { roomId: string; hasPassword: boole
 	}, [roomId, hasPassword]);
 
 	const wrongPassword = error?.code === "WRONG_PASSWORD";
+	const nicknameTaken = error?.code === "NICKNAME_TAKEN";
+
+	function handleNickname(newNickname: string) {
+		saveNickname(newNickname);
+		setNickname(newNickname);
+
+		if (access || !hasPassword || getHostToken(roomId)) {
+			setAccess({ ...access, nickname: newNickname });
+		}
+	}
 
 	function renderContent() {
-		if (nickname === "") {
-			return <ErrorMessage errorMessage="Escolha um nickname na página inicial antes de entrar." />;
+		if (nickname === "" || (nickname && nicknameTaken)) {
+			return <NicknameForm initialNickname={nickname} initialError={nicknameTaken ? error.message : null} onSubmit={handleNickname} />;
 		}
 
 		if (nickname && (wrongPassword || (hasPassword && !access))) {
@@ -47,7 +58,7 @@ const RoomLobby = ({ roomId, hasPassword }: { roomId: string; hasPassword: boole
 		<section className="mt-6 text-2xl text-center" aria-live="polite">
 			{renderContent()}
 
-			<LeaveButton href={nickname === "" ? "/" : "/rooms"} onLeave={leave} />
+			<LeaveButton onLeave={leave} />
 		</section>
 	);
 };
