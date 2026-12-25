@@ -124,7 +124,7 @@ Depende de: M09 · **P**
 
 **Pronto quando:** um teste garante que `password` não aparece em nenhuma resposta.
 
-### ⬜ M12 · API · Regras da sala em memória
+### ✅ M12 · API · Regras da sala em memória
 Depende de: M03 · **M**
 - Classes `Room` e `RoomManager`, sem Fastify nem Socket.IO: entrar, sair, sala cheia, dono, nickname repetido.
 - Se o dono sai, o jogador mais antigo vira dono.
