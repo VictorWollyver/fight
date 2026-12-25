@@ -155,7 +155,7 @@ Depende de: M14 · **P**
 
 **Pronto quando:** testado com relógio simulado.
 
-### ⬜ M16 · WEB · Conexão com a sala
+### ✅ M16 · WEB · Conexão com a sala
 Depende de: M04, M13 · **M**
 - Um cliente Socket.IO compartilhado e um hook `useRoom(roomId)` com estado, erro e ações.
 - Tipos dos eventos iguais aos do contrato.
