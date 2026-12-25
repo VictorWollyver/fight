@@ -1,18 +1,23 @@
-import { joinRoomById } from "@/app/actions/rooms";
+import { getRoomById } from "@/app/actions/rooms";
 import ClickBox from "@/components/ClickBox";
+import { redirect } from "next/navigation";
 import LeaveButton from "./LeaveButton";
 
 const LobbyPage = async ({ params }: { params: Promise<{ id: string }> }) => {
 	const id = (await params).id;
-	const { data } = await joinRoomById(id);
+	const { data } = await getRoomById(id);
+
+	if (!data) {
+		redirect("/rooms");
+	}
 
 	return (
 		<main className="w-[720px]">
 			<h1 className="text-9xl text-center w-full">
-				Sala: <span className="title">{data?.name}</span>
+				Sala: <span className="title">{data.name}</span>
 			</h1>
 			<div className="flex gap-6">
-				<input style={{ flex: 1 }} type="text" value={`${process.env.FRONT_URL}/rooms/${data?.id}`} readOnly className="text-4xl mt-6 w-full border-[5px] h-24 rounded-xl border-black border-solid bg-transparent" />
+				<input style={{ flex: 1 }} type="text" value={`${process.env.FRONT_URL}/rooms/${data.id}`} readOnly className="text-4xl mt-6 w-full border-[5px] h-24 rounded-xl border-black border-solid bg-transparent" />
 
 				<button type="button" className="text-4xl px-10 mt-6 border-[5px] h-24 rounded-xl border-black border-solid">
 					COPIAR
@@ -22,7 +27,7 @@ const LobbyPage = async ({ params }: { params: Promise<{ id: string }> }) => {
 			<ClickBox room={data} />
 
 			<div className="flex gap-4">
-				<LeaveButton roomId={data?.id} />
+				<LeaveButton />
 			</div>
 		</main>
 	);

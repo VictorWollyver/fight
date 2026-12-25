@@ -48,7 +48,7 @@ O CI roda lint, typecheck e build em todo PR para `main`. O build baixa a fonte 
 
 - **O servidor decide.** Tempo, placar, fase e vencedor vêm da API. O front pode antecipar o próprio clique na tela, mas corrige pelo valor recebido e nunca encerra a partida.
 - HTTP serve para listar, criar e consultar salas. Entrar, sair, ficar pronto e jogar são pelo socket.
-- Renderizar uma página nunca altera dados. O código atual faz isso em `rooms/[id]/page.tsx` e é a causa de o amigo não conseguir entrar.
+- Renderizar uma página nunca altera dados.
 - Uma única conexão de socket por aba. Todo `on` tem um `off` na limpeza do efeito.
 - Use componentes de servidor por padrão; `"use client"` só onde há interação.
 - Endereços vêm de variável de ambiente. Só o que é público leva `NEXT_PUBLIC_`.
