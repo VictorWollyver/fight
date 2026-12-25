@@ -1,65 +1,38 @@
 # FIGHT: milestones
 
-Plano de entregas dos dois repositórios: [`fight`](https://github.com/VictorWollyver/fight) (**WEB**) e [`fight-api`](https://github.com/VictorWollyver/fight-api) (**API**). Este arquivo é a única cópia do plano. Regras de trabalho e decisões técnicas ficam no `AGENTS.md` de cada repositório.
+Plano do [`fight`](https://github.com/VictorWollyver/fight) (**WEB**) e do [`fight-api`](https://github.com/VictorWollyver/fight-api) (**API**). Regras de trabalho e decisões técnicas: `AGENTS.md` de cada repositório.
 
-## Como pegar uma milestone
+**Hoje ainda não dá para jogar:** o amigo não consegue entrar na sala, os cliques não contam e a sala privada recusa todo mundo. O MVP fica pronto na M33.
 
-1. Escolha uma cujas dependências já estejam em `main` e avise o outro.
-2. Crie a branch `m11-senha-com-hash` a partir de `main`.
-3. Faça só o que a milestone pede. Achou outra coisa? Anote como milestone nova.
-4. Abra o PR para `main` com o título `[M11] Senha com hash`, dizendo como testar. Se mudou tela, inclua print em desktop e em 390 px.
-5. O outro revisa. Mergeado = entregue. Para ver o que já saiu, busque por `[M` nos PRs dos dois repositórios.
+## Como pegar uma
 
-Cada milestone é **1 PR em 1 repositório**. Tamanho: **P** = poucos arquivos; **M** = uma funcionalidade inteira, ainda revisável de uma vez.
+1. Escolha uma com as dependências já no `main` e avise o outro.
+2. Branch `m11-senha-com-hash`, PR para o `main` com título `[M11] Senha com hash`.
+3. O outro revisa. Mergeado = entregue.
 
-## Onde o projeto está hoje
+Tamanho: **P** = poucos arquivos; **M** = uma funcionalidade inteira.
 
-Analisado em 25/12/2026. O código que estava em `develop` foi levado para `main`, que passa a ser a base de tudo. "Testado" = reproduzido com API, Mongo e navegador; "código" = visto na leitura.
+## Fases
 
-**Já existe:** home com nickname, criar sala, listar salas, página da sala, conexão Socket.IO e uma identidade visual própria.
-
-**Ainda não dá para jogar.** O que impede:
-
-| # | Problema | Como sei | Resolve em |
-|---|---|---|---|
-| 1 | O amigo não consegue entrar. A sala nasce com 1 jogador e abrir a página soma mais 1, então o criador sozinho já deixa a sala em 2/2 | Testado | M14, M17, M18 |
-| 2 | O contador de cliques nunca conta. A lista `players` do servidor nunca é preenchida | Testado | M13, M25, M29 |
-| 3 | Ninguém entra em sala privada. A API recusa sempre e não há campo de senha | Testado | M13, M19 |
-| 4 | `GET /rooms` devolve a senha das salas em texto puro | Testado | M11 |
-| 5 | A API não sobe em Linux: importa `./class/player`, mas o arquivo é `Player.ts` | Testado | M01 |
-| 6 | Fechar a aba não libera a vaga, e chamar "sair" repetidas vezes leva a sala a `-2/2` | Testado | M14, M17 |
-| 7 | O round dura 30 **milissegundos** (`ROUND_TIME = 30` no `setTimeout`) e quem encerra é o navegador | Código | M24, M29 |
-| 8 | Cliques são enviados a todos os conectados, não só à sala | Código | M13, M25 |
-| 9 | Com o sistema em tema claro, o texto dos botões some (`--foreground` igual ao fundo) | Testado | M34 |
-| 10 | Endereço `localhost:3001` fixo no código: não funciona publicado | Código | M04 |
-| 11 | O botão COPIAR não faz nada, e no celular a lista de salas corta | Código / testado | M20, M38 |
-| 12 | `npm audit` acusa falhas críticas e altas nos dois repositórios | Testado | M07, M08 |
-
-**O visual é bom e fica.** O que falta é virar sistema: hoje só `Button` é compartilhado, e a caixa de borda preta de 5 px é reescrita à mão em home, lista, sala, inputs e header.
-
-## Visão geral
-
-| Fase | Resultado ao terminar | Milestones |
+| Fase | Resultado | Milestones |
 |---|---|---|
-| 0. Base | Projeto roda, testa e valida em qualquer máquina | M01–M08 |
-| 1. Salas | Dois amigos entram na mesma sala, com ou sem senha | M09–M22 |
-| 2. Partida | **MVP: dá para jogar e ver quem ganhou, no ar** | M23–M33 |
-| 3. Design system | Mesmo visual, com peças reutilizáveis, celular e acessibilidade | M34–M41 |
-| 4. Configuração | O dono da sala define as regras | M42–M45 |
-| 5. Modos de jogo | Tela inteira, zona pequena e alvo móvel | M46–M51 |
-| 6. Depois | Histórico, ranking e extras | M52–M56 |
+| 0. Base | Roda e testa em qualquer máquina | M01–M08 |
+| 1. Salas | Dois amigos na mesma sala | M09–M22 |
+| 2. Partida | **MVP no ar** | M23–M33 |
+| 3. Design system | Mesmo visual, peças reutilizáveis | M34–M41 |
+| 4. Configuração | O dono define as regras | M42–M45 |
+| 5. Modos de jogo | Tela inteira, zona pequena, alvo móvel | M46–M51 |
+| 6. Depois | Histórico, ranking, Redis | M52–M57 |
 
-### Como dividir em duas pessoas
+## Ordem sugerida
 
-| Etapa | Pessoa A (API) | Pessoa B (WEB) |
+| Etapa | API | WEB |
 |---|---|---|
-| 1 | M01, M02, M03, M05, M07 | M04, M06, M08, M34, M35, M36, M37 |
-| 2 | M09 a M15 | M38, M39, M20, depois M16 |
+| 1 | M01, M02, M03, M05, M07 | M04, M06, M08, M34 a M37 |
+| 2 | M09 a M15 | M38, M39, M20, M16 |
 | 3 | M23 a M27 | M17, M19, M21, M22 |
 | 4 | M18, M32, M42, M46 | M28 a M31, M33 |
 | 5 | M43, M48, M50 | M40, M41, M44, M45, M47, M49, M51 |
-
-A fase 3 quase não depende da API: serve para a pessoa B nunca ficar parada. Os eventos entre os dois lados estão combinados no `AGENTS.md` do `fight-api`.
 
 ---
 
