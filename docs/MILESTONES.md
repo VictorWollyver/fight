@@ -132,7 +132,7 @@ Depende de: M03 · **M**
 
 **Pronto quando:** todas as regras têm teste unitário.
 
-### ⬜ M13 · API · Entrar na sala pelo socket
+### ✅ M13 · API · Entrar na sala pelo socket
 Depende de: M07, M11, M12 · **M**
 - Eventos tipados conforme o contrato; validar com Zod o que chega.
 - `room:join` com nickname e senha, respondendo sucesso ou código de erro; `room:state` só para quem está na sala.
