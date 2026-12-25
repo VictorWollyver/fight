@@ -175,7 +175,7 @@ Depende de: M17 · **P**
 
 **Pronto quando:** nenhum dos dois repositórios cita esse campo.
 
-### ⬜ M19 · WEB · Entrar em sala privada
+### ✅ M19 · WEB · Entrar em sala privada
 Depende de: M17 · **P**
 - Cadeado na lista; pedir a senha antes de entrar; mensagem para senha errada.
 - Campo de senha com `type="password"` e botão de mostrar, também na criação.

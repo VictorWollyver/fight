@@ -23,7 +23,7 @@ const LobbyPage = async ({ params }: { params: Promise<{ id: string }> }) => {
 				</button>
 			</div>
 
-			<RoomLobby roomId={data.id} />
+			<RoomLobby roomId={data.id} hasPassword={data.hasPassword} />
 		</main>
 	);
 };
