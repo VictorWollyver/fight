@@ -182,7 +182,7 @@ Depende de: M17 · **P**
 
 **Pronto quando:** funciona pela lista e pelo link direto.
 
-### ⬜ M20 · WEB · Botão COPIAR
+### ✅ M20 · WEB · Botão COPIAR
 Depende de: nada · **P**
 - Copiar o link e trocar o texto por "COPIADO!" por 2 s. Usar o endereço atual do site.
 

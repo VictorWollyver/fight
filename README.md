@@ -24,7 +24,6 @@ O `npm run dev` já usa os endereços locais de `.env.development`. Não é prec
 |---|---|---|
 | `API_URL` | Servidor do Next | Endereço da API |
 | `NEXT_PUBLIC_SOCKET_URL` | Navegador | Endereço do socket. É pública e fica gravada no build |
-| `FRONT_URL` | Servidor do Next | Endereço deste site, no link de convite |
 
 Para usar outros endereços, ou para rodar `npm run build` e `npm start` na sua máquina, copie `.env.example` para `.env.local` e ajuste. O `.env.local` não vai para o Git.
 
